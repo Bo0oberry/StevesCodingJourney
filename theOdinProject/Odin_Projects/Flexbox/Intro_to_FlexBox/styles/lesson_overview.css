@@ -1,0 +1,11 @@
+#lesson_overview {
+  background-color: aqua;
+  display: inline-flex;
+  flex-direction: column;
+  position: relative;
+  padding: 0 50px;
+
+  &::before , &::after {
+    
+  }
+}
