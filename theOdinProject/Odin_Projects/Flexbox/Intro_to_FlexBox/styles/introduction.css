@@ -1,5 +1,68 @@
 #introduction {
+  --bg-color: white;
+  background-color: var(--bg-color);
+
+  .particle {
+    position: absolute;
+    background-color: rgb(72, 211, 33);
+    height: 4px;
+    width: 4px;
+    border-radius: 50%;
+
+    --total-time: 1000ms;
+  }
+
   em {
     color: hotpink;
+  }
+
+  .marked {
+    background-color: var(--bg-color);
+  }
+
+  .txtBtn {
+    position: relative;
+    display: grid;
+    place-items: center;
+
+    background-color: black;
+    /* border: none; */
+    color: aliceblue;
+    border-radius: 3px;
+
+    &:active {
+      translate: 0 2px;
+    }
+  }
+
+  &:has(button.selected) {
+    mark.marked {
+      background-color: rgb(48, 114, 172);
+    }
+
+  }
+}
+
+@keyframes intro_disperse {
+  to {
+    transform: 
+    rotate(7000deg)
+    translate(calc( cos(var(--angle)) * var(--distance) ), calc( sin(var(--angle)) * var(--distance) ));
+  }
+}
+
+@keyframes intro_gather {
+  from {
+    translate: calc( cos(var(--angle)) * var(--distance) ) calc( sin(var(--angle)) * var(--distance) );
+  }
+  to {
+    translate: 0 0;
+  }
+}
+
+@keyframes intro_fade {
+  to {
+    background-color: rgb(48, 114, 172);
+    opacity: 0;
   }
 }
