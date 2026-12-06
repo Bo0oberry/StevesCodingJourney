@@ -29,16 +29,28 @@ const before_we_get_started = {
     }
     
     //regexp
-    const rePat
+    
+    const emRegExpPattern = this.specialWords.em.legth > 0 ?
+      this.createRegExpPattern(this.specialWords.em) :
+      null;
+    
     
     for (const textNode of textNode) {
-      const fragment = document.createDocumentFragment(); 
+      const fragment = document.createDocumentFragment();
       
     };
   },
   
+  createRegExpPattern(wordList) {
+    const wordsSortedEscaped = [...wordList]
+      .sort((a, b) => a.length - b.length)
+      .map(word => RegExp.escape(word));
+    return new RegExp(`\\b(${wordsSortedEscaped.join('|')})\\b`, 'gi');
+    
+  },
+  
   load() {
-   encapsulateSpecialWords() 
+    encapsulateSpecialWords()
   }
 }
 
