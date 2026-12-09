@@ -1,5 +1,5 @@
 #lesson_overview {
-  background-color: aqua;
+  background-color: rgb(114, 228, 228);
   display: inline-flex;
   flex-direction: column;
   position: relative;
@@ -8,4 +8,10 @@
   &::before , &::after {
     
   }
+
+  .txtSearch {
+    display: flex;
+    gap: 5px;
+  }
+
 }
